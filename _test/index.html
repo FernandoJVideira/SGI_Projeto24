@@ -7,34 +7,40 @@
   <title>Model</title>
   <link rel="stylesheet" href="./public/css/styles.css" type="text/css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <script src="public/js/script.js" defer></script>
 </head>
 
 <body>
-<div class="container-div">
-    <div class="background-image-div"
-        style="background-image: url('./public/imgs/backoffice-wallpaper.gif'); opacity: 0.9"></div>
-    <div class="list-div">
-        <ul class="tilesWrap">
-            <a href="#">
-                <li id="section-child">
-                      <h2>
-                        <img src="./public/imgs/users.png">
-                      </h2>
-                    <h3>MODELO 1</h3>
-                </li>
-            </a>
-            <a href="#">
-                <li id="section-child">
-                    <h2>
-                        <img src="./public/imgs/products.png">
-                    </h2>
-                    <h3>MODELO 2</h3>
-                </li>
-            </a>
-        </ul>
-
-    </div>
+    <div class="background-image-div" style="background-image: url('./public/imgs/backoffice-wallpaper.gif'); opacity: 0.9"></div>
+    <div class="container-div">
+        <button class="back-button">Go Back</button>
+        <div class="menu-page">
+            <div class="list-div">
+                <ul class="tilesWrap">
+                    <a href="#" class="nav-link" data-id="mod-1">
+                        <li id="section-child">
+                            <h2>
+                                <img src="./public/imgs/users.png">
+                            </h2>
+                            <h3>MODELO 1</h3>
+                        </li>
+                    </a>
+                    <a href="#" class="nav-link" data-id="mod-2">
+                        <li id="section-child">
+                            <h2>
+                                <img src="./public/imgs/products.png">
+                            </h2>
+                            <h3>MODELO 2</h3>
+                        </li>
+                    </a>
+                </ul>
+            </div>
+        </div>
+        <div class="details-page">
+        </div>
 </div>
+
 </body>
+
 
 </html>
