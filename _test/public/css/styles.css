@@ -18,10 +18,6 @@
   opacity: 0.9;
 }
 
-.list-div{
-  padding-top: 100px;
-}
-
 .tilesWrap {
   padding: 0;
   margin: 50px auto;
@@ -167,23 +163,28 @@
   top: 27%;
 }
 
-.menu-page .details-page {
+.menu-page, .details-page {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   transition: opacity 0.5s ease;
+  
 }
 
-/* Initial state for the second page */
 .details-page {
   opacity: 0;
   transform: translateY(100%);
-  display: none; /* Hide the second page initially */
+  display: none;
 }
 
 .back-button {
+  z-index: 1;
   position: absolute;
   top: 20px;
   left: 20px;
@@ -201,7 +202,6 @@
   background-color: #555;
 }
 
-/* Animation keyframes */
 @keyframes slideDownFadeOut {
   0% {
       opacity: 1;

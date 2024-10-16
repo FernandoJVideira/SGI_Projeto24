@@ -6,7 +6,7 @@ const BACK_BUTTON = document.querySelector('.back-button');
 let currentModelID;
 
 function showElement(el) {
-    el.style.display = 'block';
+    el.style.display = 'flex';
     el.style.visibility = 'visible';
 }
 
