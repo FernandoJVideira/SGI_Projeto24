@@ -1,8 +1,8 @@
 * {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
 }
 
 .content-div {
@@ -26,7 +26,6 @@
 
 /* MENU CARDS */
 
-
 .tilesWrap {
   padding: 0;
   margin: 50px auto;
@@ -40,7 +39,7 @@
   position: relative;
   vertical-align: top;
   margin: 10px;
-  font-family: 'helvetica', san-serif;
+  font-family: "helvetica", san-serif;
   min-height: 30vh;
   background: #262a2b;
   border: 1px solid #cf4600;
@@ -58,7 +57,7 @@
   transition: all 0.3s ease-in-out;
 }
 
-.tilesWrap li h2 img{
+.tilesWrap li h2 img {
   width: 150px;
   height: 150px;
 }
@@ -101,7 +100,7 @@
 }
 
 .tilesWrap li button:before {
-  content: '';
+  content: "";
   position: absolute;
   height: 100%;
   width: 120%;
@@ -134,7 +133,7 @@
 }
 
 .tilesWrap li:after {
-  content: '';
+  content: "";
   position: absolute;
   width: 40%;
   height: 100%;
@@ -143,21 +142,21 @@
   background: rgba(255, 255, 255, 0.02);
 }
 
-.tilesWrap #produto-child{
+.tilesWrap #produto-child {
   display: inline-block;
   min-width: 200px;
   max-width: 230px;
 }
 
-.tilesWrap #section-child{
+.tilesWrap #section-child {
   display: inline-block;
   min-width: 200px;
   max-width: 230px;
-  cursor: pointer; 
-  text-decoration: none
+  cursor: pointer;
+  text-decoration: none;
 }
 
-.tilesWrap #produto-image{
+.tilesWrap #produto-image {
   display: flex;
   justify-content: center;
   position: relative;
@@ -166,14 +165,13 @@
   z-index: 10;
 }
 
-.tilesWrap #produto-image img{
+.tilesWrap #produto-image img {
   margin: 15px 15px 15px 15px;
   position: absolute;
   max-width: 75%;
-
 }
 
-.tilesWrap .produto-button{
+.tilesWrap .produto-button {
   position: absolute;
   right: 6%;
   top: 27%;
@@ -236,22 +234,22 @@
 
 @keyframes slideDownFadeOut {
   0% {
-      opacity: 1;
-      transform: translateY(0);
+    opacity: 1;
+    transform: translateY(0);
   }
   100% {
-      opacity: 0;
-      transform: translateY(100%);
+    opacity: 0;
+    transform: translateY(100%);
   }
 }
 
 @keyframes slideUpFadeIn {
   0% {
-      opacity: 0;
-      transform: translateY(100%);
+    opacity: 0;
+    transform: translateY(100%);
   }
   100% {
-      opacity: 1;
-      transform: translateY(0);
+    opacity: 1;
+    transform: translateY(0);
   }
 }
