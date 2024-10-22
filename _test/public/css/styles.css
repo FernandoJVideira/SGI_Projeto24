@@ -5,6 +5,12 @@
     overflow: hidden;
 }
 
+.content-div {
+  display: flex;
+  flex-direction: column; /* Stack divs vertically */
+  height: 100vh; /* Full height of the viewport */
+}
+
 .background-image-div {
   background-color: #ffffff;
   background-repeat: repeat;
@@ -18,12 +24,16 @@
   opacity: 0.5;
 }
 
+/* MENU CARDS */
+
+
 .tilesWrap {
   padding: 0;
   margin: 50px auto;
   list-style: none;
   text-align: center;
 }
+
 .tilesWrap li {
   width: 25%;
   padding: 80px 20px 40px;
@@ -36,6 +46,7 @@
   border: 1px solid #cf4600;
   text-align: left;
 }
+
 .tilesWrap li h2 {
   font-size: 114px;
   margin: 0;
@@ -57,12 +68,14 @@
   color: #b7b7b7;
   margin-bottom: 5px;
 }
+
 .tilesWrap li p {
   font-size: 12px;
   line-height: 18px;
   color: #b7b7b7;
   margin-top: 5px;
 }
+
 .tilesWrap li button {
   background: transparent;
   border: 1px solid #b7b7b7;
@@ -105,13 +118,16 @@
   transform: translateY(5px);
   opacity: 1;
 }
+
 .tilesWrap li button:hover {
   color: #262a2b;
 }
+
 .tilesWrap li button:hover:before {
   left: 0;
   opacity: 1;
 }
+
 .tilesWrap li:hover h2 {
   top: 0;
   opacity: 0.6;
@@ -163,18 +179,15 @@
   top: 27%;
 }
 
-.menu-page, .details-page {
-  position: absolute;
-  top: 0;
-  left: 0;
+/* */
+
+.pages-div {
   width: 100%;
-  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   transition: opacity 0.5s ease;
-  
 }
 
 .details-page {
@@ -186,8 +199,8 @@
 .back-button {
   z-index: 1;
   position: absolute;
-  top: 20px;
-  left: 20px;
+  margin-top: 20px;
+  margin-left: 20px;
   padding: 10px 15px;
   background-color: #333;
   color: white;
@@ -203,91 +216,23 @@
 }
 
 .nav-bar-div {
-  height: 100px;
+  height: 15vh;
   width: 100%;
   background-color: #333;
   color: white;
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1;
+  z-index: 2;
 }
 
 .nav-bar-div img {
-  height: 80px; /* Set a specific height for the images */
-  width: auto; /* Maintain the aspect ratio */
-  object-fit: contain; /* Make sure the image fits within the container */
-  display: block; /* Avoid any extra space below the image */
-  margin: 10px;
-}
-
-.side-bar-div {
-  width: 60px;
-  height: 100vh;
-  background-color: #333;
-  color: white;
-  position: fixed;
-  transition: width 0.3s;
-  overflow-x: hidden;
-  z-index: 1000;
-}
-
-.side-bar-div.expanded {
-  width: 250px;
-}
-
-.sidebar-content {
-  display: none;
-  padding: 10px;
-}
-
-.side-bar-div.expanded .sidebar-content {
+  height: 100%;
+  width: auto;
   display: block;
 }
 
-.toggle-btn {
-  background-color: #333;
-  border: none;
-  color: white;
-  font-size: 24px;
-  cursor: pointer;
-  position: fixed;
-  top: 10px;
-  right: 10px;
-  transform: rotate(0deg);
-  transition: transform 0.3s ease;
+.container-div {
+  flex-grow: 1;
+  display: flex;
 }
-
-.toggle-btn.expanded {
-  transform: rotate(180deg);
-}
-
-.toggle-btn:hover {
-  background-color: #555;
-}
-
-.sidebar-content ul {
-  list-style-type: none;
-  padding: 0;
-}
-
-.sidebar-content li {
-  margin: 20px 0;
-}
-
-.sidebar-content a {
-  text-decoration: none;
-  color: white;
-  font-size: 18px;
-  display: block;
-}
-
-.sidebar-content a:hover {
-  background-color: #555;
-  padding-left: 5px;
-  transition: padding 0.2s;
-}
-
 
 @keyframes slideDownFadeOut {
   0% {

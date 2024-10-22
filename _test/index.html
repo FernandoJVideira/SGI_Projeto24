@@ -13,51 +13,42 @@
 <body>
     <div class="background-image-div" style="background-image: url('./public/imgs/0x1.gif')"></div>
 
-    <div class="nav-bar-div" id="navbar">
-        <img src="public/imgs/0x0.png">
-    </div>
-
-    <div class="side-bar-div" id="sidebar">
-    <nav class="sidebar-content">
-        <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Profile</a></li>
-            <li><a href="#">Settings</a></li>
-            <li><a href="#">Logout</a></li>
-        </ul>
-    </nav>
-    </div>
-    <button class="toggle-btn" id="toggleBtn" onclick="toggleSidebar()">&#9654;</button>
-    
-    <div class="container-div">
-        <button class="back-button">Go Back</button>
-        <div class="menu-page">
-            <div class="list-div">
-                <ul class="tilesWrap">
-                    <a class="nav-link" data-id="mod-1">
-                        <li id="section-child">
-                            <h2>
-                                <img src="./public/imgs/users.png">
-                            </h2>
-                            <h3>MODELO 1</h3>
-                        </li>
-                    </a>
-                    <a class="nav-link" data-id="mod-2">
-                        <li id="section-child">
-                            <h2>
-                                <img src="./public/imgs/products.png">
-                            </h2>
-                            <h3>MODELO 2</h3>
-                        </li>
-                    </a>
-                </ul>
-            </div>
+    <div class="content-div">
+        <div class="nav-bar-div" id="navbar">
+            <img src="public/imgs/0x0.png">
         </div>
-        <div class="details-page">
+            
+        <div class="container-div">
+            <div class="pages-div">
+                <button class="back-button">Go Back</button>
+                <div class="menu-page">
+                    <div class="list-div">
+                        <ul class="tilesWrap">
+                            <a class="nav-link" data-id="mod-1">
+                                <li id="section-child">
+                                    <h2>
+                                        <img src="./public/imgs/users.png">
+                                    </h2>
+                                    <h3>MODELO 1</h3>
+                                </li>
+                            </a>
+                            <a class="nav-link" data-id="mod-2">
+                                <li id="section-child">
+                                    <h2>
+                                        <img src="./public/imgs/products.png">
+                                    </h2>
+                                    <h3>MODELO 2</h3>
+                                </li>
+                            </a>
+                        </ul>
+                    </div>
+                </div>
+                <div class="details-page">
+                    <canvas></canvas>
+                </div>
+            </div> 
         </div>
-    
-</div>
-
+    </div>
 </body>
 
 
