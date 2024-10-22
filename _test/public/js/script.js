@@ -2,6 +2,8 @@ const BUTTONS = document.querySelectorAll('.nav-link');
 const MENU_PAGE = document.querySelector('.menu-page');
 const DETAILS_PAGE = document.querySelector('.details-page');
 const BACK_BUTTON = document.querySelector('.back-button');
+const SIDE_BAR = document.getElementById('sidebar');
+const TOGGLE_BTN = document.getElementById('toggleBtn');
 
 let currentModelID;
 
@@ -19,6 +21,19 @@ function startContent(el) {
     //add three js configs here
     el.innerHTML = `<h1>Details for ${currentModelID}</h1>`
 }
+
+function toggleSidebar() {
+    SIDE_BAR.classList.toggle('expanded');
+    TOGGLE_BTN.classList.toggle('expanded');
+
+    // Change the icon depending on the state
+    if (SIDE_BAR.classList.contains('expanded')) {
+        TOGGLE_BTN.innerHTML = '&#9664;'; // Left arrow
+    } else {
+        TOGGLE_BTN.innerHTML = '&#9654;'; // Right arrow
+    }
+}
+
 
 BUTTONS.forEach(link => {
     link.addEventListener('click', function (e) {

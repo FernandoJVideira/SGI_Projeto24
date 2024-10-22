@@ -6,16 +6,16 @@
 }
 
 .background-image-div {
+  background-color: #ffffff;
+  background-repeat: repeat;
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-repeat: no-repeat;
-  background-size: cover;
   z-index: -1;
-  background-attachment: fixed;
-  opacity: 0.9;
+  background-size: 150px 150px;
+  opacity: 0.5;
 }
 
 .tilesWrap {
@@ -201,6 +201,93 @@
 .back-button:hover {
   background-color: #555;
 }
+
+.nav-bar-div {
+  height: 100px;
+  width: 100%;
+  background-color: #333;
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.nav-bar-div img {
+  height: 80px; /* Set a specific height for the images */
+  width: auto; /* Maintain the aspect ratio */
+  object-fit: contain; /* Make sure the image fits within the container */
+  display: block; /* Avoid any extra space below the image */
+  margin: 10px;
+}
+
+.side-bar-div {
+  width: 60px;
+  height: 100vh;
+  background-color: #333;
+  color: white;
+  position: fixed;
+  transition: width 0.3s;
+  overflow-x: hidden;
+  z-index: 1000;
+}
+
+.side-bar-div.expanded {
+  width: 250px;
+}
+
+.sidebar-content {
+  display: none;
+  padding: 10px;
+}
+
+.side-bar-div.expanded .sidebar-content {
+  display: block;
+}
+
+.toggle-btn {
+  background-color: #333;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  transform: rotate(0deg);
+  transition: transform 0.3s ease;
+}
+
+.toggle-btn.expanded {
+  transform: rotate(180deg);
+}
+
+.toggle-btn:hover {
+  background-color: #555;
+}
+
+.sidebar-content ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.sidebar-content li {
+  margin: 20px 0;
+}
+
+.sidebar-content a {
+  text-decoration: none;
+  color: white;
+  font-size: 18px;
+  display: block;
+}
+
+.sidebar-content a:hover {
+  background-color: #555;
+  padding-left: 5px;
+  transition: padding 0.2s;
+}
+
 
 @keyframes slideDownFadeOut {
   0% {
