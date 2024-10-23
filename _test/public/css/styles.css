@@ -182,10 +182,13 @@
 .pages-div {
   width: 100%;
   display: flex;
+  transition: opacity 0.5s ease;
+} 
+
+.pages-div#showingMenu{
   align-items: center;
   justify-content: center;
   text-align: center;
-  transition: opacity 0.5s ease;
 }
 
 .details-page {

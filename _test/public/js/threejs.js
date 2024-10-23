@@ -60,7 +60,6 @@ export function animate() {
 
 export function setModel(model, callback) {
   loader.load(`./public/models/${model}/${model}.gltf`, (gltf) => {
-    console.log(gltf);
     scene.add(gltf.scene);
     scene.traverse((child) => {
       if (child.isMesh) {
@@ -72,9 +71,9 @@ export function setModel(model, callback) {
   });
 }
 
-export function startRenderer(canvas) {
+export function startRenderer(canvas, canvasHeight) {
   renderer = new THREE.WebGLRenderer({ canvas: canvas });
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(window.innerWidth, canvasHeight);
   renderer.setClearColor(0xffffff, 1);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;

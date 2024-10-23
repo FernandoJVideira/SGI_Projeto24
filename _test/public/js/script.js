@@ -4,6 +4,7 @@ const BUTTONS = document.querySelectorAll(".nav-link");
 const MENU_PAGE = document.querySelector(".menu-page");
 const DETAILS_PAGE = document.querySelector(".details-page");
 const BACK_BUTTON = document.querySelector(".back-button");
+const PAGES_DIV = document.querySelector(".pages-div");
 
 let currentModelID;
 
@@ -19,7 +20,7 @@ function hideElement(el) {
 
 function renderContent(el) {
   const canvas = el.querySelector("canvas");
-  startRenderer(canvas);
+  startRenderer(canvas, PAGES_DIV.clientHeight);
   setModel(currentModelID, animate);
 }
 
@@ -30,26 +31,26 @@ BUTTONS.forEach((link) => {
 
     MENU_PAGE.style.animation = "slideDownFadeOut 0.2s forwards";
     setTimeout(() => {
+      PAGES_DIV.removeAttribute('id')
+      renderContent(DETAILS_PAGE);
       hideElement(MENU_PAGE);
       showElement(BACK_BUTTON);
       BACK_BUTTON.style.animation = "slideUpFadeIn 0.2s forwards";
       showElement(DETAILS_PAGE);
       DETAILS_PAGE.style.animation = "slideUpFadeIn 0.2s forwards";
-      renderContent(DETAILS_PAGE);
     }, 200);
   });
 });
 
 BACK_BUTTON.addEventListener("click", function () {
   DETAILS_PAGE.style.animation = "slideDownFadeOut 0.2s forwards";
-  BACK_BUTTON.style.animation = "slideDownFadeOut 0.2s forwards";
+  PAGES_DIV.setAttribute('id', "showingMenu")
   setTimeout(() => {
-    hideElement(MENU_PAGE);
+    hideElement(DETAILS_PAGE);
     showElement(BACK_BUTTON);
-    BACK_BUTTON.style.animation = "slideUpFadeIn 0.2s forwards";
-    showElement(DETAILS_PAGE);
-    DETAILS_PAGE.style.animation = "slideUpFadeIn 0.2s forwards";
-    startContent(DETAILS_PAGE);
+    BACK_BUTTON.style.animation = "slideDownFadeOut 0.2s forwards";
+    showElement(MENU_PAGE);
+    MENU_PAGE.style.animation = "slideUpFadeIn 0.2s forwards";
   }, 200);
 });
 
