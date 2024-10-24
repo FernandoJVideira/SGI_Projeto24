@@ -28,7 +28,6 @@
 
 .tilesWrap {
   padding: 0;
-  margin: 50px auto;
   list-style: none;
   text-align: center;
 }
@@ -40,7 +39,7 @@
   vertical-align: top;
   margin: 10px;
   font-family: "helvetica", san-serif;
-  min-height: 30vh;
+  min-height: 25vh;
   background: #262a2b;
   border: 1px solid #cf4600;
   text-align: left;
@@ -231,7 +230,7 @@
 }
 
 .container-div {
-  flex-grow: 1;
+  flex: 1;
   display: flex;
 }
 

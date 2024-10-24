@@ -1,4 +1,4 @@
-import { startRenderer, setModel, animate } from "./threejs.js";
+import { startRenderer, setModel, animate, stopRenderer } from "./threejs.js";
 
 const BUTTONS = document.querySelectorAll(".nav-link");
 const MENU_PAGE = document.querySelector(".menu-page");
@@ -25,9 +25,8 @@ function renderContent(el) {
 }
 
 BUTTONS.forEach((link) => {
-  link.addEventListener("click", function (e) {
+  link.addEventListener("click", function () {
     currentModelID = link.getAttribute("data-id");
-    e.preventDefault();
 
     MENU_PAGE.style.animation = "slideDownFadeOut 0.2s forwards";
     setTimeout(() => {
@@ -43,22 +42,12 @@ BUTTONS.forEach((link) => {
 });
 
 BACK_BUTTON.addEventListener("click", function () {
+  stopRenderer();
   DETAILS_PAGE.style.animation = "slideDownFadeOut 0.2s forwards";
-  PAGES_DIV.setAttribute('id', "showingMenu")
   setTimeout(() => {
     hideElement(DETAILS_PAGE);
-    showElement(BACK_BUTTON);
+    PAGES_DIV.setAttribute('id', "showingMenu")
     BACK_BUTTON.style.animation = "slideDownFadeOut 0.2s forwards";
-    showElement(MENU_PAGE);
-    MENU_PAGE.style.animation = "slideUpFadeIn 0.2s forwards";
-  }, 200);
-});
-
-BACK_BUTTON.addEventListener("click", function () {
-  DETAILS_PAGE.style.animation = "slideDownFadeOut 0.2s forwards";
-  BACK_BUTTON.style.animation = "slideDownFadeOut 0.2s forwards";
-  setTimeout(() => {
-    hideElement(DETAILS_PAGE);
     hideElement(BACK_BUTTON);
     showElement(MENU_PAGE);
     MENU_PAGE.style.animation = "slideUpFadeIn 0.2s forwards";

@@ -2,9 +2,11 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js"; // importar componente especifica
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-const loader = new GLTFLoader();
+const LOADER = new GLTFLoader();
 let renderer = new THREE.WebGLRenderer();
 let controls;
+let pageHeight;
+let isAnimating;
 
 // criar uma cena...
 let scene = new THREE.Scene();
@@ -47,19 +49,26 @@ let delta = 0; // tempo desde a última atualização
 let clock = new THREE.Clock(); // componente que obtém o delta
 let min_latency = 1 / 60; // tempo mínimo entre cada atualização
 
+function setRendererSize() {
+    renderer.setSize(window.innerWidth, pageHeight)
+}
+
 export function animate() {
-  requestAnimationFrame(animate); // agendar animar para o próximo animation frame
-  delta += clock.getDelta(); // acumula tempo entre chamadas de getDelta
-  if (delta < min_latency) return; // não exceder a taxa de atualização
-
-  // mostrar...
-  renderer.render(scene, camera);
-
-  delta = delta % min_latency; // atualizar delta com o excedente
+  if(isAnimating){
+    requestAnimationFrame(animate); // agendar animar para o próximo animation frame
+    setRendererSize()
+    delta += clock.getDelta(); // acumula tempo entre chamadas de getDelta
+    if (delta < min_latency) return; // não exceder a taxa de atualização
+  
+    // mostrar...
+    renderer.render(scene, camera);
+  
+    delta = delta % min_latency; // atualizar delta com o excedente
+  }
 }
 
 export function setModel(model, callback) {
-  loader.load(`./public/models/${model}/${model}.gltf`, (gltf) => {
+  LOADER.load(`./public/models/${model}/${model}.gltf`, (gltf) => {
     scene.add(gltf.scene);
     scene.traverse((child) => {
       if (child.isMesh) {
@@ -71,12 +80,21 @@ export function setModel(model, callback) {
   });
 }
 
-export function startRenderer(canvas, canvasHeight) {
+export function startRenderer(canvas, height) {
+  pageHeight = height;
+  isAnimating = true;
   renderer = new THREE.WebGLRenderer({ canvas: canvas });
-  renderer.setSize(window.innerWidth, canvasHeight);
-  renderer.setClearColor(0xffffff, 1);
+  setRendererSize();
+  renderer.setClearColor(0xffffff, 0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   controls = new OrbitControls(camera, renderer.domElement);
+}
+
+export function stopRenderer() {
+  isAnimating = false;
+  renderer.dispose();
+  renderer.clear()
+  renderer = null;
 }
