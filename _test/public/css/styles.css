@@ -2,7 +2,11 @@
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   margin: 0;
   padding: 0;
-  overflow: hidden;
+  scrollbar-width: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
 }
 
 .content-div {
@@ -216,11 +220,20 @@
 }
 
 .nav-bar-div {
+  min-height: 70px;
+  display: flex;
+  flex-direction: row;
   height: 15vh;
-  width: 100%;
   background-color: #333;
   color: white;
   z-index: 2;
+  align-items: center;
+  padding-right: 20px;
+}
+
+.nav-bar-div > *:not(img) {
+  margin-left: 10px;
+  margin-right: 10px;
 }
 
 .nav-bar-div img {
@@ -229,9 +242,44 @@
   display: block;
 }
 
+.nav-bar-div a {
+  text-decoration: none;
+  color: inherit;
+}
+
 .container-div {
   flex: 1;
   display: flex;
+}
+
+.search-container {
+  display: inherit;
+  width: 100%;
+  max-width: 300px;
+  padding: 10px;
+}
+
+/* Search input styling */
+.search-bar {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: 1px solid #000000;
+  border-radius: 25px; /* Rounded corners */
+  outline: none;
+  transition: box-shadow 0.3s ease;
+}
+
+/* Search button */
+.search-bar:focus {
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); /* Light blue shadow on focus */
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .search-bar {
+    font-size: 14px;
+  }
 }
 
 @keyframes slideDownFadeOut {
