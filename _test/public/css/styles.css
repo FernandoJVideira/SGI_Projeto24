@@ -28,6 +28,21 @@
   opacity: 0.5;
 }
 
+.banner-div{
+  width: 100vw;
+  height: 60vh;
+  background-color: #3498db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2rem;
+  top: 0;
+  left: 0;
+  transition: height 0.3s ease, font-size 0.3s ease;
+  z-index: 1000; /* Ensure it stays on top */
+}
+
 /* MENU CARDS */
 
 .tilesWrap {
@@ -277,15 +292,18 @@
 }
 
 .nav-bar-div {
+  padding: 0 2%;
   min-height: 70px;
   display: flex;
   flex-direction: row;
   height: 15vh;
-  background-color: #333;
-  color: white;
+  background-color: white;  
+  color: rgb(0, 0, 0);
   z-index: 2;
   align-items: center;
-  padding-right: 20px;
+  border-bottom: #000000;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
 }
 
 .nav-bar-div > *:not(img) {
@@ -294,7 +312,8 @@
 }
 
 .nav-bar-div img {
-  height: 100%;
+  margin-right: 10px;
+  height: 75%;
   width: auto;
   display: block;
 }
@@ -305,6 +324,7 @@
 }
 
 .container-div {
+  padding: 0 2%;
   flex: 1;
   display: flex;
 }
@@ -312,27 +332,24 @@
 .search-container {
   display: inherit;
   width: 100%;
-  max-width: 300px;
   padding: 10px;
 }
 
-/* Search input styling */
 .search-bar {
   width: 100%;
   padding: 12px 20px;
   font-size: 16px;
-  border: 1px solid #000000;
-  border-radius: 25px; /* Rounded corners */
+  border-radius: 25px;
+  border-style: solid;
+  background-color: #f5f4f4c3;
   outline: none;
   transition: box-shadow 0.3s ease;
 }
 
-/* Search button */
 .search-bar:focus {
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); /* Light blue shadow on focus */
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
 }
 
-/* Responsive adjustments */
 @media (max-width: 600px) {
   .search-bar {
     font-size: 14px;
