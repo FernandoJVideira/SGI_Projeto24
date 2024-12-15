@@ -1,6 +1,6 @@
 import { startRenderer, setModel, animate, stopRenderer } from "./threejs.js";
 
-const BUTTONS = document.querySelectorAll(".nav-link");
+const BUTTONS = document.querySelectorAll(".model-link");
 const MENU_PAGE = document.querySelector(".menu-page");
 const DETAILS_PAGE = document.querySelector(".details-page");
 const BACK_BUTTON = document.querySelector(".back-button");

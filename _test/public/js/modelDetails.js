@@ -12,23 +12,14 @@ async function setGeneralDetails(modelID) {
             throw new Error('Network response was not ok ' + response.statusText);
         }
         
-        const data = await response.json(); // Await the JSON parsing
+        const data = await response.json();
 
         const element = document.querySelector(`[data-id="${modelID}"]`);
 
         if (element) {
-            // Find the mod-description div inside the selected <a>
-            const modDescription = element.querySelector('.mod-description');
-
-            if (modDescription) { // Check if modDescription exists
-                modDescription.querySelector('.product-name').textContent = data.general_details.name || 'N/A';
-                modDescription.querySelector('.product-brand').textContent = `Marca: ${data.general_details.brand || 'N/A'}`;
-                modDescription.querySelector('.product-stock').textContent = data.general_details.stock || 'N/A';
-                modDescription.querySelector('.current-price').textContent = `€${data.general_details.price?.toFixed(2) || '0.00'}`;
-                modDescription.querySelector('.original-price').textContent = `€${data.general_details.original_price?.toFixed(2) || '0.00'}`;
-            } else {
-                console.warn(`modDescription element not found for modelID: ${modelID}`);
-            }
+            element.querySelector('.product-name').textContent = data.general_details.name || 'N/A';
+            element.querySelector('.current-price').textContent = `€${data.general_details.price?.toFixed(2) || '0.00'}`;
+            element.querySelector('.original-price').textContent = `€${data.general_details.original_price?.toFixed(2) || '0.00'}`;
         } else {
             console.warn(`Element with data-id="${modelID}" not found.`);
         }
