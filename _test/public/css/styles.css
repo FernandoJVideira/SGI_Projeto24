@@ -64,6 +64,7 @@
   background: #d5d3d3;
   border: 1px solid #000000;
   text-align: left;
+  box-sizing: unset;
 }
 
 .tilesWrap li h2 {
@@ -294,8 +295,8 @@
 .nav-bar-div {
   padding: 0 2%;
   min-height: 70px;
+  max-height: 120px;
   display: flex;
-  flex-direction: row;
   height: 15vh;
   background-color: white;  
   color: rgb(0, 0, 0);
@@ -304,6 +305,25 @@
   border-bottom: #000000;
   border-bottom-style: solid;
   border-bottom-width: 1px;
+  font-size: 13px;
+}
+
+.nav-bar-div i {
+  font-size: 25px;
+}
+
+.icon-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.basic-nav-href1 {
+  border-bottom: 2px solid black;
+  padding-bottom: 2px;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 14px;
 }
 
 .nav-bar-div > *:not(img) {
@@ -330,6 +350,7 @@
 }
 
 .search-container {
+  flex: 1;
   display: inherit;
   width: 100%;
   padding: 10px;
@@ -340,7 +361,7 @@
   padding: 12px 20px;
   font-size: 16px;
   border-radius: 25px;
-  border-style: solid;
+  border-style: unset;
   background-color: #f5f4f4c3;
   outline: none;
   transition: box-shadow 0.3s ease;
