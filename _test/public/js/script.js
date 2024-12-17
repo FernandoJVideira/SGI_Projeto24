@@ -3,7 +3,6 @@ import { startRenderer, setModel, animate, stopRenderer } from "./threejs.js";
 const BUTTONS = document.querySelectorAll(".model-link");
 const MENU_PAGE = document.querySelector(".menu-page");
 const DETAILS_PAGE = document.querySelector(".details-page");
-const BACK_BUTTON = document.querySelector(".back-button");
 const PAGES_DIV = document.querySelector(".pages-div");
 
 let currentModelID;
@@ -39,17 +38,4 @@ BUTTONS.forEach((link) => {
       DETAILS_PAGE.style.animation = "slideUpFadeIn 0.2s forwards";
     }, 200);
   });
-});
-
-BACK_BUTTON.addEventListener("click", function () {
-  stopRenderer();
-  DETAILS_PAGE.style.animation = "slideDownFadeOut 0.2s forwards";
-  setTimeout(() => {
-    hideElement(DETAILS_PAGE);
-    PAGES_DIV.setAttribute('id', "showingMenu")
-    BACK_BUTTON.style.animation = "slideDownFadeOut 0.2s forwards";
-    hideElement(BACK_BUTTON);
-    showElement(MENU_PAGE);
-    MENU_PAGE.style.animation = "slideUpFadeIn 0.2s forwards";
-  }, 200);
 });

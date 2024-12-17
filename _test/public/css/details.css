@@ -1,0 +1,22 @@
+.back-button {
+    background-color: rgb(255, 255, 255);
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.details-page {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+
+.image-canvas {
+    width: 50%;
+}
+
+.details-info {
+    width: auto;
+}
