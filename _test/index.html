@@ -37,43 +37,147 @@
                   <li class="breadcrumb-item active" aria-current="page">Geral</li>
                 </ol>
             </nav>
+
             <h1>Geral</h1>
-            <div class="main container">
+
+            <div class="main">
                 <div class="side-options">
-                    <p><span class="icon-text"><i class="bi bi-person"></i>Entrar / Registar</span></p>
+                    <p><span class="icon-text" style="font-weight: bold"><i class="bi bi-arrow-left-short"></i>Iluminação</span></p>
+                    <ul class="pri-list">
+                        <li style="font-weight: bold">Candeeiros de Mesa </li>
+                        <ul class="sec-list">
+                            <li>Candeeiros de Mesa</li>
+                            <li>Candeeiros de Escritório</li>
+                            <li>Candeeiros de mesa de cabeceira</li>
+                        </ul>
+                        <li>Novidades</li>
+                        <li>Candeeiros suspensos</li>
+                        <li>Candeeiros de pé</li>
+                        <li>Candeeiros de teto</li>
+                        <li>Candeeiros de exterior</li>
+                        <li>Candeeiros de criança</li>
+                        <li>Abajures</li>
+                        <li>Apliques de Parede</li>
+                        <li>Grinaldas</li>
+                        <li>Acessórios elétricos</li>
+                    </ul>
                 </div>
-                <div class="pages-div container" id="showingMenu">
+
+
+                <div class="pages-div" id="showingMenu">
                     <div class="banner" style="background-image: url('./public/imgs/plp_casa.png');"></div>
-                    <div class="menu-page ">
+
+                    <div class="filters">
+                        <button class="btn btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Ordenar</button>
+                        <button class="btn btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Cores</button>
+                        <button class="btn btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Preço</button>
+                        <button class="btn btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Material</button>
+                        <button class="btn btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Desconto</button>
+                        <button class="btn btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Universal</button>
+                    </div>
+
+                    <div class="menu-page container">
                         <div class="card-deck">
-                            <div class="card" style="width: 18rem;">  
+                            <div class="card" style="width: 15rem; flex: none; margin: 15px">  
                                 <a href="details.html" class="model-link" data-id="armario">
                                     <img class="card-img-top" src="./public/imgs/armario.PNG" alt="Card image cap">
-                                    <div class="card-body text-dark">
+                                    <div class="card-body text-dark" style="padding: 0.25rem;">
                                         <p class="card-text product-name"></p>
                                         <p class="current-price"></p>
                                         <p class="original-price"></p>
                                     </div>
                                 </a>
                             </div>
-                            <div class="card" style="width: 18rem;">
+                            <div class="card" style="width: 15rem; flex: none; margin: 15px">
                                 <a href="details.html" class="model-link" data-id="cand">
                                     <img class="card-img-top" src="./public/imgs/cand.PNG" alt="Card image cap">
-                                        <div class="card-body text-dark">
-                                            <p class="card-text product-name"></p>
-                                            <p class="current-price"></p>
-                                            <p class="original-price"></p>
-                                        </div>
-                                    </a>
-                                </div>
+                                    <div class="card-body text-dark" style="padding: 0.25rem;">
+                                        <p class="card-text product-name"></p>
+                                        <p class="current-price"></p>
+                                        <p class="original-price"></p>
+                                    </div>
+                                </a>
                             </div>
                         </div>
                     </div>
+
+                    <div class="pages">
+                        <ul class="pagination">
+                            <li class="arrow">
+                                <a class="page-link" href="#" aria-label="Previous"><span aria-hidden="true"><i class="bi bi-arrow-bar-left"></i></span></a>
+                            </li>
+                            <li class="page-item active" aria-current="page">
+                                <a class="page-link" href="#">1</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">2</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">3</a>
+                            </li>
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#">...</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">5</a>
+                            </li>
+                            <li class="arrow">
+                                <a class="page-link" href="#" aria-label="Next"><span aria-hidden="true"><i class="bi bi-arrow-bar-right"></i></span></a>
+                            </li>
+                        </ul>
+                    </div>
+
                 </div> 
             </div>
         </div>
-    </div>
 
+        <footer class="footer">
+            <div class="footer-container">
+              <div class="footer-section">
+                <h2 class="footer-logo">
+                    <svg width="96" height="29" viewBox="0 0 96 29" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5.42812 9.39935L8.91177 7.39026L6.96725 4.02409H25.2549L16.114 19.862L14.1695 16.49L10.6859 18.505L16.114 27.9044L32.2221 0H0L5.42812 9.39935Z" fill="white"/>
+                    <path d="M44.736 21.488C43.68 22.76 42.072 23.408 40.152 23.408C36.36 23.408 34.056 20.96 34.056 17.408C34.056 13.88 36.384 11.432 40.152 11.432C41.976 11.432 43.728 12.128 44.784 13.4L42.888 15.392C42.12 14.552 41.28 14.216 40.152 14.216C38.544 14.216 37.152 15.512 37.152 17.408C37.152 19.472 38.448 20.624 40.152 20.624C41.16 20.624 42.312 20.24 42.936 19.448L44.736 21.488Z" fill="white"/>
+                    <path d="M59.3568 11.72L52.3728 28.28H48.9408L51.1728 23.12L46.3488 11.72H49.7568L52.1568 17.816L52.8528 20L53.5248 17.816L55.9249 11.72H59.3568Z" fill="white"/>
+                    <path d="M67.2028 14.264C65.4748 14.264 64.2268 15.584 64.2268 17.384C64.2268 19.16 65.4748 20.48 67.2028 20.48C68.8828 20.48 70.0348 19.232 70.0348 17.384C70.0348 15.512 68.8828 14.264 67.2028 14.264ZM61.2268 23V5.408H64.2748V11.672L64.2268 12.488C64.7308 11.816 66.2668 11.432 67.3228 11.432C71.0908 11.432 73.2028 14.192 73.2028 17.384C73.2028 20.984 71.0428 23.312 67.3228 23.312C66.4108 23.312 64.9468 22.88 64.3468 22.16L64.3708 22.808V23H61.2268Z" fill="white"/>
+                    <path d="M85.8911 21.56C85.0031 22.712 82.9631 23.408 81.2111 23.408C77.3951 23.408 75.2591 20.792 75.2591 17.408C75.2591 13.952 77.3711 11.432 81.0911 11.432C84.7871 11.432 86.8991 13.952 86.8991 17.408C86.8991 17.792 86.8991 18.032 86.8751 18.368H78.3791C78.5471 19.784 79.6031 20.672 81.2111 20.672C82.3631 20.672 83.4431 20.288 84.1151 19.544L85.8911 21.56ZM78.4271 16.304H83.7071C83.5631 15.032 82.5071 14.168 81.0911 14.168C79.6751 14.168 78.5471 15.032 78.4271 16.304Z" fill="white"/>
+                    <path d="M95.3049 14.552C94.6809 14.336 94.1289 14.264 93.4809 14.264C93.0489 14.264 92.6889 14.288 92.3529 14.432V23H89.2569V12.224C90.1929 11.744 91.8009 11.408 93.3609 11.408C94.0329 11.408 95.2329 11.48 95.9529 11.744L95.3049 14.552Z" fill="white"/>
+                    </svg>
+                    </h2>
+                <p>We are a residential interior design firm located in Portland. Our boutique-studio offers more than</p>
+                <div class="footer-socials">
+                  <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                  <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                  <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                  <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                </div>
+              </div>
+              <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                  <li><a href="#">Bonus program</a></li>
+                  <li><a href="#">Gift cards</a></li>
+                  <li><a href="#">Credit and payment</a></li>
+                  <li><a href="#">Service contracts</a></li>
+                  <li><a href="#">Non-cash account</a></li>
+                  <li><a href="#">Payment</a></li>
+                </ul>
+              </div>
+              <div class="footer-section">
+                <h3>Assistance to the buyer</h3>
+                <ul>
+                  <li><a href="#">Find an order</a></li>
+                  <li><a href="#">Terms of delivery</a></li>
+                  <li><a href="#">Exchange and return of goods</a></li>
+                  <li><a href="#">Guarantee</a></li>
+                  <li><a href="#">Frequently asked questions</a></li>
+                  <li><a href="#">Terms of use of the site</a></li>
+                </ul>
+              </div>
+            </div>
+        </footer>
+    </div>
+      
     <script src="./public/js/modelDetails.js"></script>
 </body>
 </html> 
