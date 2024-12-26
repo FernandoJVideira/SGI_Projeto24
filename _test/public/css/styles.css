@@ -9,10 +9,17 @@
   display: none;
 }
 
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
 .content-div {
   display: flex;
   flex-direction: column;
   height: 100%;
+  flex: 1;
 }
 
 .background-image-div {
@@ -123,7 +130,6 @@
 .side-options {
   height: fit-content;
   margin-right: 10px;
-  background-color: rgba(255, 255, 255, 0.699);
 }
 
 .side-options ul {
@@ -204,6 +210,7 @@
 
 /* MENU CARDS */
 .card-deck {
+  display: flex;
   justify-content: center;
   align-items: center;
 }
@@ -246,6 +253,7 @@
 .footer-section h3 {
   font-size: 1.2rem;
   margin-bottom: 10px;
+  color: #ff3f52;
 }
 
 .footer-section p {
@@ -260,9 +268,9 @@
 }
 
 .footer-socials a {
-  color: #fff;
   text-decoration: none;
   font-size: 1.2rem;
+  color: #ff3f52;
 }
 
 .footer-section ul {
