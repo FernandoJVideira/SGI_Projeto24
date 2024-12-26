@@ -5,13 +5,15 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 const LOADER = new GLTFLoader();
 let renderer = new THREE.WebGLRenderer();
 let controls;
-let pageHeight;
 let isAnimating;
+
+const animMap = new Map();
 
 // criar uma cena...
 let scene = new THREE.Scene();
 window.scene = scene; // tornar a cena acessível globalmente
 
+console.log(scene);
 // criar uma camara...
 let camera = new THREE.PerspectiveCamera(
   70,
@@ -19,16 +21,17 @@ let camera = new THREE.PerspectiveCamera(
   0.01,
   100
 );
-camera.position.z = 1;
+camera.position.set(-0.09, 0.2, 1.16);
+camera.rotation.set(11.74, -3.66, 0.76, "XYZ");
 
 // add a floor
 let geometry = new THREE.PlaneGeometry(10, 10, 10, 10);
 let material = new THREE.MeshStandardMaterial({
   color: 0x808080,
-  side: THREE.DoubleSide,
 });
+
 let plane = new THREE.Mesh(geometry, material);
-plane.rotation.x = Math.PI / 2;
+plane.rotation.x = -(Math.PI / 2);
 plane.position.y = 0;
 plane.receiveShadow = true;
 scene.add(plane);
@@ -39,6 +42,8 @@ dirLight.position.set(5, 5, 5);
 dirLight.castShadow = true;
 dirLight.shadow.mapSize.width = 2048;
 dirLight.shadow.mapSize.height = 2048;
+dirLight.shadow.blurSamples = 25;
+dirLight.shadow.radius = 5;
 scene.add(dirLight);
 
 let ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
@@ -49,22 +54,22 @@ let delta = 0; // tempo desde a última atualização
 let clock = new THREE.Clock(); // componente que obtém o delta
 let min_latency = 1 / 60; // tempo mínimo entre cada atualização
 
-function setRendererSize() {
-    renderer.setSize(window.innerWidth, pageHeight)
+export function startRenderer(canvas) {
+  isAnimating = true;
+  renderer = new THREE.WebGLRenderer({ canvas: canvas });
+  setRendererSize();
+  renderer.setClearColor(0xffffff, 0);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  controls = new OrbitControls(camera, renderer.domElement);
 }
 
-export function animate() {
-  if(isAnimating){
-    requestAnimationFrame(animate); // agendar animar para o próximo animation frame
-    setRendererSize()
-    delta += clock.getDelta(); // acumula tempo entre chamadas de getDelta
-    if (delta < min_latency) return; // não exceder a taxa de atualização
-  
-    // mostrar...
-    renderer.render(scene, camera);
-  
-    delta = delta % min_latency; // atualizar delta com o excedente
-  }
+function setRendererSize() {
+  const parent = renderer.domElement.parentElement;
+  renderer.setSize(parent.clientWidth, parent.clientHeight);
+  camera.aspect = parent.clientWidth / parent.clientHeight;
+  camera.updateProjectionMatrix();
 }
 
 export function setModel(model, callback) {
@@ -76,25 +81,60 @@ export function setModel(model, callback) {
         child.receiveShadow = true;
       }
     });
+
+    fillAnimMap(model, gltf);
+
     if (callback) callback();
   });
 }
 
-export function startRenderer(canvas, height) {
-  pageHeight = height;
-  isAnimating = true;
-  renderer = new THREE.WebGLRenderer({ canvas: canvas });
-  setRendererSize();
-  renderer.setClearColor(0xffffff, 0);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+export function animate() {
+  if (isAnimating) {
+    requestAnimationFrame(animate); // agendar animar para o próximo animation frame
+    setRendererSize();
+    delta += clock.getDelta(); // acumula tempo entre chamadas de getDelta
+    if (delta < min_latency) return; // não exceder a taxa de atualização
 
-  controls = new OrbitControls(camera, renderer.domElement);
+    // mostrar...
+    renderer.render(scene, camera);
+
+    delta = delta % min_latency; // atualizar delta com o excedente
+  }
 }
 
-export function stopRenderer() {
-  isAnimating = false;
-  renderer.dispose();
-  renderer.clear()
-  renderer = null;
+function fillAnimMap(model, gltf) {
+  switch (model) {
+    case "cand":
+      animMap.set(
+        "animRotateAbajur",
+        THREE.AnimationClip.findByName(gltf.animations, "AbajurJointAction.003")
+      );
+      animMap.set(
+        "animTiltBase",
+        THREE.AnimationClip.findByName(
+          gltf.animations,
+          "SupportJointAction.001"
+        )
+      );
+      animMap.set(
+        "animTiltAbajur",
+        THREE.AnimationClip.findByName(
+          gltf.animations,
+          "ArmToAbajurJointAction.002"
+        )
+      );
+      animMap.set(
+        "animTiltShortArm",
+        THREE.AnimationClip.findByName(gltf.animations, "ShortArmAction")
+      );
+      animMap.set(
+        "animTiltLongArm",
+        THREE.AnimationClip.findByName(gltf.animations, "LongArmAction")
+      );
+      break;
+    case "armario":
+      break;
+    default:
+      console.log("Modelo não encontrado");
+  }
 }
