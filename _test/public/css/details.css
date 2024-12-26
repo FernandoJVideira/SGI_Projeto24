@@ -20,3 +20,16 @@
 .details-info {
     width: auto;
 }
+
+.basic-link {
+    border-bottom: 1px;
+    border-bottom-style: solid;
+}
+
+.modal-body :not(p) {
+    font-weight: bold;
+}
+
+.no-borders .list-group-item {
+    border: none;
+}

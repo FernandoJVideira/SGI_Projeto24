@@ -2,10 +2,10 @@
 <html lang>
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="./public/imgs/logo.ico" />
-    <title>Model</title>
+    <link rel="icon" href="./public/imgs/0x0.ico" />
+    <title>SGI</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" >
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="./public/css/styles.css" type="text/css" />
     <link rel="stylesheet" href="./public/css/details.css" type="text/css" />
     <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
@@ -24,8 +24,6 @@
   </head>
 
 <body>
-    <div class="background-image-div" style="background-image: url('./public/imgs/0x1.gif'); opacity: 50%;"></div>
-
     <div class="content-div">
         <div class="nav-bar-div" id="navbar">
             <img src="public/imgs/0x0.png">
@@ -45,20 +43,65 @@
                 <div class="image-canvas">
                     <canvas id="canvas"></canvas>
                 </div>
-                <div class="details-info">
+                <div class="details-info" data-id="cand">
                     <nav aria-label="breadcrumb" style="width: fit-content;">
                         <ol class="breadcrumb">
                           <li class="breadcrumb-item"><a href="#">La Redoute</a></li>
                           <li class="breadcrumb-item"><a href="#">Items</a></li>
                           <li class="breadcrumb-item"><a href="index.html">Geral</a></li>
-                          <li class="breadcrumb-item active"><a href="#">placeholder</a></li>
+                          <li class="breadcrumb-item active"><a href="#" class="product-name"></a></li>
                         </ol>
                     </nav>
-                    <h2>placeholder</h1>
+
+                    <h2 class="product-name"></h2>
+
+                    <p><a href="#" class="basic-link" data-bs-toggle="modal" data-bs-target="#exampleModal">Ver Detalhes</a></p> 
+
+                    <!-- Modal -->
+                    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h3 class="modal-title fs-5 product-name" id="exampleModalLabel"></h3>
+                                </div>
+                                <div class="modal-body">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">Marca: <span class="brand"></span></li>
+                                        <li class="list-group-item">Stock: <span class="stock"></span></li>
+                                        <li class="list-group-item">Categoria: <span class="category"></span></li>
+                                        <li class="list-group-item">Dimensões 
+                                            <ul class="list-group no-borders">
+                                                <li class="list-group-item">Tamanho: <span class="dimensions-length"></span></li>
+                                                <li class="list-group-item">Largura: <span class="dimensions-width"></span></li>
+                                                <li class="list-group-item">Altura: <span class="dimensions-height"></span></li>
+                                            </ul>
+                                        </li>
+                                        <li class="list-group-item">Peso: <span class="weight"></span></li>
+                                        <li class="list-group-item">Garantia: <span class="warranty"></span></li>
+                                        <li class="list-group-item">Envio: <span class="shipping"></span></li>
+                                        <li class="list-group-item">Politica de retorno: <span class="return_policy"></span></li>
+                                        <li class="list-group-item">
+                                            <p>
+                                                <i class="bi bi-star-fill"></i><span class="rating"></span>
+                                                <i class="bi bi-person-fill"></i><span class="review_count"></span>
+                                            </p>
+                                        </li>
+                                        
+                                      </ul>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
+
+    <script src="./public/js/modelDetails.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
             
