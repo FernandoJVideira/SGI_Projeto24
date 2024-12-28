@@ -215,6 +215,10 @@ body {
   align-items: center;
 }
 
+.card {
+  height: 400px;
+}
+
 .current-price {
   font-size: 30px;
 }

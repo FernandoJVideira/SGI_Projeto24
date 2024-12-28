@@ -13,7 +13,6 @@ const animMap = new Map();
 let scene = new THREE.Scene();
 window.scene = scene; // tornar a cena acessível globalmente
 
-console.log(scene);
 // criar uma camara...
 let camera = new THREE.PerspectiveCamera(
   70,
@@ -27,7 +26,7 @@ camera.rotation.set(11.74, -3.66, 0.76, "XYZ");
 // add a floor
 let geometry = new THREE.PlaneGeometry(10, 10, 10, 10);
 let material = new THREE.MeshStandardMaterial({
-  color: 0x808080,
+  color: 0xffffff,
 });
 
 let plane = new THREE.Mesh(geometry, material);
@@ -43,7 +42,6 @@ dirLight.castShadow = true;
 dirLight.shadow.mapSize.width = 2048;
 dirLight.shadow.mapSize.height = 2048;
 dirLight.shadow.blurSamples = 25;
-dirLight.shadow.radius = 5;
 scene.add(dirLight);
 
 let ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
@@ -63,6 +61,10 @@ export function startRenderer(canvas) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   controls = new OrbitControls(camera, renderer.domElement);
+  controls.maxDistance = 2.0;
+  controls.minDistance = 0.75;
+  controls.maxPolarAngle = Math.PI;
+  controls.minPolarAngle = -Math.PI;
 }
 
 function setRendererSize() {

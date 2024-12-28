@@ -1,26 +1,33 @@
 import { startRenderer, setModel, animate } from "./threejs.js";
 
-function toggleView(modelID) {
+export function toggleView(modelID) {
+  if(!modelID){
+    return;
+  }
+
+  console.log(modelID);
+
   const btn = document.querySelector(".btn-3d");
   const btnContent = btn.querySelector("p");
   const btnImage = btn.querySelector("img");
   const carousel = document.querySelector("#productImageCarousel");
+  const drop = document.querySelector(`[data-id="animations"]`);
   const canvasContainer = document.querySelector(".canvas-container");
 
   if (btnImage.src.includes("3d.png")) {
-    // Switch to 2D mode
     btnImage.src = "./public/imgs/2d.png";
     btnImage.alt = "2D";
     btnContent.innerHTML = `<img src="./public/imgs/2d.png" alt="2D" /> 2D`;
     carousel.style.display = "none";
+    drop.style.display = "block";
     canvasContainer.style.display = "block";
-    renderContent("cand");
+    renderContent(modelID);
   } else {
-    // Switch to 3D mode
     btnImage.src = "./public/imgs/3d.png";
     btnImage.alt = "3D";
     btnContent.innerHTML = `<img src="./public/imgs/3d.png" alt="3D" /> 3D`;
     carousel.style.display = "block";
+    drop.style.display = "none";
     canvasContainer.style.display = "none";
   }
 }
@@ -30,13 +37,3 @@ function renderContent(correntModelID) {
   startRenderer(canvas);
   setModel(correntModelID, animate);
 }
-
-// Initial state setup
-document.addEventListener("DOMContentLoaded", () => {
-  const carousel = document.querySelector("#productImageCarousel");
-  const canvasContainer = document.querySelector(".canvas-container");
-  carousel.style.display = "block";
-  canvasContainer.style.display = "none";
-});
-
-document.querySelector(".btn-3d").addEventListener("click", toggleView);

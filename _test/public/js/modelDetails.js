@@ -1,7 +1,8 @@
 
 
-const elementsWithDataId = Array.from(document.querySelectorAll('[data-id]'));
-elementsWithDataId.forEach(element => {
+export function setIndexDetails() {
+    const elementsWithDataId = Array.from(document.querySelectorAll('[data-id]'));
+    elementsWithDataId.forEach(element => {
     const dataId = element.dataset.id
 
     if (document.querySelector('.modal')) {
@@ -10,6 +11,7 @@ elementsWithDataId.forEach(element => {
         setGeneralDetails(dataId);
     }
 }); 
+}
 
 async function setGeneralDetails(modelID) {
     try {
@@ -24,8 +26,8 @@ async function setGeneralDetails(modelID) {
 
         if (element) {
             element.querySelector('.product-name').textContent = data.general_details.name || 'N/A';
-            element.querySelector('.current-price').textContent = data.general_details.price || 'N/A';
-            element.querySelector('.original-price').textContent = data.general_details.original_price || 'N/A';
+            element.querySelector('.current-price').textContent = data.general_details.price + " €" || 'N/A';
+            element.querySelector('.original-price').textContent = data.general_details.original_price + " €" || 'N/A';
         } else {
             console.warn(`Element with data-id="${modelID}" not found.`);
         }
@@ -34,7 +36,7 @@ async function setGeneralDetails(modelID) {
     }
 }
 
-async function setModalDetails(modelID) {
+export async function setModalDetails(modelID) {
     const response = await fetch(`./json/${modelID}.json`);
 
     if (!response.ok) {
@@ -58,14 +60,26 @@ async function setModalDetails(modelID) {
         { selector: '.return_policy', value: data.return_policy || 'N/A' },
         { selector: '.rating', value: data.customer_reviews.rating || 'N/A' },
         { selector: '.review_count', value: data.customer_reviews.review_count || 'N/A' },
+        { selector: '.current-price', value: data.general_details.price || 'N/A' },
       ];
       
-      Array.from(parent.querySelectorAll('.product-name')).map(elem => elem.textContent = data.general_details.name || 'N/A');
+    Array.from(parent.querySelectorAll('.product-name')).map(elem => elem.textContent = data.general_details.name || 'N/A');
 
-      elementsData.forEach(({ selector, value }) => {
+    elementsData.forEach(({ selector, value }) => {
         const el = parent.querySelector(selector);
         if (el) {
           el.textContent = value;
         }
     });
+
+    if(modelID != 'cand'){
+        document.querySelector('[data-id="colors"]').style.display = 'none';
+    }
+
+    const carouselItems = Array.from(document.querySelectorAll('.carousel-item'));
+
+    for (let i = 0; i < carouselItems.length; i++) {
+        carouselItems[i].innerHTML = `<img src="./public/imgs/${modelID}${i + 1}.PNG" class="d-block w-100"/>`;
+        console.log(carouselItems[i]);
+    };
 }
