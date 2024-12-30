@@ -3,15 +3,20 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js"; // impor
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const LOADER = new GLTFLoader();
-let renderer = new THREE.WebGLRenderer();
+let renderer;
 let controls;
 let isAnimating;
+let currentMaterialExt;
+let abajurExt;
+let center;
 
 const animMap = new Map();
 
 // criar uma cena...
 let scene = new THREE.Scene();
 window.scene = scene; // tornar a cena acessível globalmente
+
+let mixer = new THREE.AnimationMixer(scene);
 
 // criar uma camara...
 let camera = new THREE.PerspectiveCamera(
@@ -20,8 +25,7 @@ let camera = new THREE.PerspectiveCamera(
   0.01,
   100
 );
-camera.position.set(-0.09, 0.2, 1.16);
-camera.rotation.set(11.74, -3.66, 0.76, "XYZ");
+camera.position.set(0, 1, 1);
 
 // add a floor
 let geometry = new THREE.PlaneGeometry(10, 10, 10, 10);
@@ -31,7 +35,6 @@ let material = new THREE.MeshStandardMaterial({
 
 let plane = new THREE.Mesh(geometry, material);
 plane.rotation.x = -(Math.PI / 2);
-plane.position.y = 0;
 plane.receiveShadow = true;
 scene.add(plane);
 
@@ -54,17 +57,22 @@ let min_latency = 1 / 60; // tempo mínimo entre cada atualização
 
 export function startRenderer(canvas) {
   isAnimating = true;
-  renderer = new THREE.WebGLRenderer({ canvas: canvas });
+  renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
   setRendererSize();
   renderer.setClearColor(0xffffff, 0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
+  initControls();
+}
+
+function initControls() {
   controls = new OrbitControls(camera, renderer.domElement);
   controls.maxDistance = 2.0;
   controls.minDistance = 0.75;
   controls.maxPolarAngle = Math.PI;
   controls.minPolarAngle = -Math.PI;
+  controls.enablePan = false;
 }
 
 function setRendererSize() {
@@ -83,9 +91,19 @@ export function setModel(model, callback) {
         child.receiveShadow = true;
       }
     });
-
+    if (model === "cand") {
+      abajurExt = gltf.scene.getObjectByName("AbajurMesh_1");
+      center = gltf.scene.getObjectByName("ShortArm");
+      currentMaterialExt = abajurExt.material;
+    }
+    console.log(gltf.scene);
+    if (model === "armario") {
+      console.log(model);
+      center = gltf.scene.getObjectByName("Gaveta");
+    }
+    camera.lookAt(center.position);
+    controls.target.copy(center.position);
     fillAnimMap(model, gltf);
-
     if (callback) callback();
   });
 }
@@ -97,6 +115,7 @@ export function animate() {
     delta += clock.getDelta(); // acumula tempo entre chamadas de getDelta
     if (delta < min_latency) return; // não exceder a taxa de atualização
 
+    mixer.update(delta); // atualizar animações
     // mostrar...
     renderer.render(scene, camera);
 
@@ -108,35 +127,90 @@ function fillAnimMap(model, gltf) {
   switch (model) {
     case "cand":
       animMap.set(
+        "animRotateBase",
+        mixer.clipAction(
+          THREE.AnimationClip.findByName(gltf.animations, "SupportAction.002")
+        )
+      );
+      animMap.set(
         "animRotateAbajur",
-        THREE.AnimationClip.findByName(gltf.animations, "AbajurJointAction.003")
+        mixer.clipAction(
+          THREE.AnimationClip.findByName(
+            gltf.animations,
+            "AbajurJointAction.003"
+          )
+        )
       );
       animMap.set(
         "animTiltBase",
-        THREE.AnimationClip.findByName(
-          gltf.animations,
-          "SupportJointAction.001"
+        mixer.clipAction(
+          THREE.AnimationClip.findByName(
+            gltf.animations,
+            "SupportJointAction.001"
+          )
         )
       );
       animMap.set(
         "animTiltAbajur",
-        THREE.AnimationClip.findByName(
-          gltf.animations,
-          "ArmToAbajurJointAction.002"
+        mixer.clipAction(
+          THREE.AnimationClip.findByName(
+            gltf.animations,
+            "ArmToAbajurJointAction.002"
+          )
         )
       );
       animMap.set(
         "animTiltShortArm",
-        THREE.AnimationClip.findByName(gltf.animations, "ShortArmAction")
+        mixer.clipAction(
+          THREE.AnimationClip.findByName(gltf.animations, "ShortArmAction")
+        )
       );
       animMap.set(
         "animTiltLongArm",
-        THREE.AnimationClip.findByName(gltf.animations, "LongArmAction")
+        mixer.clipAction(
+          THREE.AnimationClip.findByName(gltf.animations, "LongArmAction")
+        )
       );
       break;
     case "armario":
+      animMap.set(
+        "animOpenDoor",
+        mixer.clipAction(
+          THREE.AnimationClip.findByName(gltf.animations, "PortaAction")
+        )
+      );
+      animMap.set(
+        "animOpenDrawer",
+        mixer.clipAction(
+          THREE.AnimationClip.findByName(gltf.animations, "GavetaAction")
+        )
+      );
       break;
     default:
       console.log("Modelo não encontrado");
   }
 }
+
+document
+  .querySelector(`[data-id="animations"]`)
+  .addEventListener("change", (event) => {
+    const selectedAnimation = event.target.value;
+    mixer.stopAllAction();
+    if (selectedAnimation === "default") return;
+    animMap.get(selectedAnimation).play();
+  });
+
+document
+  .querySelector(`[data-id="colors"]`)
+  .addEventListener("change", (event) => {
+    const selectedColor = event.target.value;
+    if (!abajurExt) return;
+    if (selectedColor === "default") {
+      abajurExt.material = currentMaterialExt;
+      return;
+    }
+    let newMaterial = new THREE.MeshStandardMaterial({
+      color: parseInt(selectedColor, 16),
+    });
+    abajurExt.material = newMaterial;
+  });

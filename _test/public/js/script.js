@@ -1,11 +1,11 @@
 import { startRenderer, setModel, animate } from "./threejs.js";
 
+let hasRendered = false;
+
 export function toggleView(modelID) {
-  if(!modelID){
+  if (!modelID) {
     return;
   }
-
-  console.log(modelID);
 
   const btn = document.querySelector(".btn-3d");
   const btnContent = btn.querySelector("p");
@@ -33,7 +33,36 @@ export function toggleView(modelID) {
 }
 
 function renderContent(correntModelID) {
+  if (hasRendered) return;
+  hasRendered = true;
+
   const canvas = document.querySelector("canvas");
+  setAnim(correntModelID);
   startRenderer(canvas);
   setModel(correntModelID, animate);
+}
+
+const armarioAnims = new Map([
+  ["animOpenDrawer", "Abrir Gaveta"],
+  ["animOpenDoor", "Abrir Porta"],
+]);
+const candAnims = new Map([
+  ["animRotateBase", "Rodar Base"],
+  ["animTiltBase", "Inclinar Base"],
+  ["animTiltLongArm", "Inclinar Braço Longo"],
+  ["animTiltShortArm", "Inclinar Braço Curto"],
+  ["animTiltAbajur", "Inclinar Abajur"],
+  ["animRotateAbajur", "Rodar Abajur"],
+]);
+
+function setAnim(modelID) {
+  const animMap = modelID === "armario" ? armarioAnims : candAnims;
+
+  const select = document.querySelector(`[data-id="animations"]`);
+  for (const [key, value] of animMap) {
+    const option = document.createElement("option");
+    option.value = key;
+    option.textContent = value;
+    select.appendChild(option);
+  }
 }
