@@ -1,4 +1,10 @@
-import { startRenderer, setModel, animate } from "./threejs.js";
+import {
+  startRenderer,
+  setModel,
+  animate,
+  scene,
+  setUpScene,
+} from "./threejs.js";
 
 let hasRendered = false;
 
@@ -21,6 +27,7 @@ export function toggleView(modelID) {
     carousel.style.display = "none";
     drop.style.display = "block";
     canvasContainer.style.display = "block";
+    scene.clear();
     renderContent(modelID);
   } else {
     btnImage.src = "./public/imgs/3d.png";
@@ -33,11 +40,12 @@ export function toggleView(modelID) {
 }
 
 function renderContent(correntModelID) {
-  if (hasRendered) return;
-  hasRendered = true;
-
+  if (!hasRendered) {
+    hasRendered = true;
+    setAnim(correntModelID);
+  }
   const canvas = document.querySelector("canvas");
-  setAnim(correntModelID);
+  setUpScene();
   startRenderer(canvas);
   setModel(correntModelID, animate);
 }
@@ -58,11 +66,28 @@ const candAnims = new Map([
 function setAnim(modelID) {
   const animMap = modelID === "armario" ? armarioAnims : candAnims;
 
-  const select = document.querySelector(`[data-id="animations"]`);
+  const animSelect = document.querySelector(`[data-id="animations"]`);
   for (const [key, value] of animMap) {
     const option = document.createElement("option");
     option.value = key;
     option.textContent = value;
-    select.appendChild(option);
+    animSelect.appendChild(option);
   }
+}
+
+const candColors = new Map([
+  ["default", "Zebra"],
+  ["0xFDF6E3", "Bege Suave"],
+  ["0xFFC87C", "Laranja Suave"],
+  ["0xD3D3D3", "Cinza Frio"],
+  ["0x8B0000", "Vermelho Veludo"],
+  ["0x046307", "Verde Esmeralda"],
+]);
+
+const colorSelect = document.querySelector(`[data-id="colors"]`);
+for (const [key, value] of candColors) {
+  const option = document.createElement("option");
+  option.value = key;
+  option.textContent = value;
+  colorSelect.appendChild(option);
 }

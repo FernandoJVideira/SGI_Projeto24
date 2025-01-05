@@ -4,7 +4,9 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const LOADER = new GLTFLoader();
 let renderer;
+let camera;
 let controls;
+let mixer;
 let isAnimating;
 let currentMaterialExt;
 let abajurExt;
@@ -13,47 +15,48 @@ let center;
 const animMap = new Map();
 
 // criar uma cena...
-let scene = new THREE.Scene();
+export const scene = new THREE.Scene();
 window.scene = scene; // tornar a cena acessível globalmente
-
-let mixer = new THREE.AnimationMixer(scene);
-
-// criar uma camara...
-let camera = new THREE.PerspectiveCamera(
-  70,
-  window.innerWidth / window.innerHeight,
-  0.01,
-  100
-);
-camera.position.set(0, 1, 1);
-
-// add a floor
-let geometry = new THREE.PlaneGeometry(10, 10, 10, 10);
-let material = new THREE.MeshStandardMaterial({
-  color: 0xffffff,
-});
-
-let plane = new THREE.Mesh(geometry, material);
-plane.rotation.x = -(Math.PI / 2);
-plane.receiveShadow = true;
-scene.add(plane);
-
-// adicionar uma luz
-let dirLight = new THREE.DirectionalLight(0xffffff, 10);
-dirLight.position.set(5, 5, 5);
-dirLight.castShadow = true;
-dirLight.shadow.mapSize.width = 2048;
-dirLight.shadow.mapSize.height = 2048;
-dirLight.shadow.blurSamples = 25;
-scene.add(dirLight);
-
-let ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
-scene.add(ambientLight);
 
 // Renderizar e animar
 let delta = 0; // tempo desde a última atualização
 let clock = new THREE.Clock(); // componente que obtém o delta
 let min_latency = 1 / 60; // tempo mínimo entre cada atualização
+
+export function setUpScene() {
+  mixer = new THREE.AnimationMixer(scene);
+  // criar uma camara...
+  camera = new THREE.PerspectiveCamera(
+    70,
+    window.innerWidth / window.innerHeight,
+    0.01,
+    100
+  );
+  camera.position.set(0, 1, 1);
+
+  // add a floor
+  let geometry = new THREE.PlaneGeometry(10, 10, 10, 10);
+  let material = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+  });
+
+  let plane = new THREE.Mesh(geometry, material);
+  plane.rotation.x = -(Math.PI / 2);
+  plane.receiveShadow = true;
+  scene.add(plane);
+
+  // adicionar uma luz
+  let dirLight = new THREE.DirectionalLight(0xffffff, 10);
+  dirLight.position.set(5, 5, 5);
+  dirLight.castShadow = true;
+  dirLight.shadow.mapSize.width = 2048;
+  dirLight.shadow.mapSize.height = 2048;
+  dirLight.shadow.blurSamples = 25;
+  scene.add(dirLight);
+
+  let ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+  scene.add(ambientLight);
+}
 
 export function startRenderer(canvas) {
   isAnimating = true;
