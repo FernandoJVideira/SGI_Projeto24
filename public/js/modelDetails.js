@@ -91,7 +91,6 @@ export async function setModalDetails(modelID) {
     carouselItems[i].innerHTML = `<img src="./public/imgs/${modelID}${
       i + 1
     }.PNG" class="d-block w-100"/>`;
-    console.log(carouselItems[i]);
   }
 }
 

@@ -99,9 +99,7 @@ export function setModel(model, callback) {
       center = gltf.scene.getObjectByName("ShortArm");
       currentMaterialExt = abajurExt.material;
     }
-    console.log(gltf.scene);
     if (model === "armario") {
-      console.log(model);
       center = gltf.scene.getObjectByName("Gaveta");
     }
     camera.lookAt(center.position);
@@ -189,8 +187,6 @@ function fillAnimMap(model, gltf) {
         )
       );
       break;
-    default:
-      console.log("Modelo não encontrado");
   }
 }
 
