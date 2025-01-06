@@ -84,14 +84,42 @@ export async function setModalDetails(modelID) {
   if (modelID != "cand") {
     document.querySelector('[data-id="colors"]').style.display = "none";
   }
-
-  const carouselItems = Array.from(document.querySelectorAll(".carousel-item"));
-
-  for (let i = 0; i < carouselItems.length; i++) {
-    carouselItems[i].innerHTML = `<img src="./public/imgs/${modelID}${
-      i + 1
-    }.PNG" class="d-block w-100"/>`;
-  }
+  // JavaScript
+  fetch(`json/${modelID}_imgs.json`)
+    .then((response) => response.json())
+    .then((data) => {
+      const images = data.imagePaths;
+      // Create carousel items
+      images.forEach((imgPath, i) => {
+        createCarouselItems(modelID, imgPath, i);
+        createCarouselIndicators(i);
+      });
+    });
 }
 
+function createCarouselIndicators(i) {
+  // append indicator button
+  const indicatorBtn = document.createElement("button");
+  indicatorBtn.type = "button";
+  indicatorBtn.setAttribute("data-bs-target", "#productImageCarousel");
+  indicatorBtn.setAttribute("data-bs-slide-to", i);
+  if (i === 0) {
+    indicatorBtn.classList.add("active");
+    indicatorBtn.setAttribute("aria-current", "true");
+  }
+  indicatorBtn.setAttribute("aria-label", `Slide ${i + 1}`);
+  document.querySelector(".carousel-indicators").appendChild(indicatorBtn);
+}
 
+function createCarouselItems(modelID, imgPath, i) {
+  const carouselItem = document.createElement("div");
+  carouselItem.classList.add("carousel-item");
+  if (i === 0) carouselItem.classList.add("active");
+
+  const img = document.createElement("img");
+  img.src = `./public/imgs/${modelID}/${imgPath}`;
+  img.classList.add("d-block", "w-100");
+
+  carouselItem.appendChild(img);
+  document.querySelector(".carousel-inner").appendChild(carouselItem);
+}

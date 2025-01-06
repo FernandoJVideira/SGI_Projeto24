@@ -6,19 +6,21 @@ import {
   setUpScene,
 } from "./threejs.js";
 
+const colorSelect = document.querySelector(`[data-id="colors"]`);
+const animSelect = document.querySelector(`[data-id="animations"]`);
+const btn = document.querySelector(".btn-3d");
+const btnContent = btn.querySelector("p");
+const btnImage = btn.querySelector("img");
+const carousel = document.querySelector("#productImageCarousel");
+const drop = document.querySelector(`[data-id="animations"]`);
+const canvasContainer = document.querySelector(".canvas-container");
+
 let hasRendered = false;
 
 export function toggleView(modelID) {
   if (!modelID) {
     return;
   }
-
-  const btn = document.querySelector(".btn-3d");
-  const btnContent = btn.querySelector("p");
-  const btnImage = btn.querySelector("img");
-  const carousel = document.querySelector("#productImageCarousel");
-  const drop = document.querySelector(`[data-id="animations"]`);
-  const canvasContainer = document.querySelector(".canvas-container");
 
   if (btnImage.src.includes("3d.png")) {
     btnImage.src = "./public/imgs/2d.png";
@@ -27,6 +29,8 @@ export function toggleView(modelID) {
     carousel.style.display = "none";
     drop.style.display = "block";
     canvasContainer.style.display = "block";
+    drop.value = "default";
+    colorSelect.value = "default";
     scene.clear();
     renderContent(modelID);
   } else {
@@ -65,8 +69,6 @@ const candAnims = new Map([
 
 function setAnim(modelID) {
   const animMap = modelID === "armario" ? armarioAnims : candAnims;
-
-  const animSelect = document.querySelector(`[data-id="animations"]`);
   for (const [key, value] of animMap) {
     const option = document.createElement("option");
     option.value = key;
@@ -77,14 +79,12 @@ function setAnim(modelID) {
 
 const candColors = new Map([
   ["default", "Zebra"],
-  ["0xFDF6E3", "Bege Suave"],
-  ["0xFFC87C", "Laranja Suave"],
-  ["0xD3D3D3", "Cinza Frio"],
-  ["0x8B0000", "Vermelho Veludo"],
-  ["0x046307", "Verde Esmeralda"],
+  ["orange", "Laranja Suave"],
+  ["gray", "Cinza Frio"],
+  ["red", "Vermelho Veludo"],
+  ["emerald", "Verde Esmeralda"],
 ]);
 
-const colorSelect = document.querySelector(`[data-id="colors"]`);
 for (const [key, value] of candColors) {
   const option = document.createElement("option");
   option.value = key;

@@ -3,6 +3,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js"; // impor
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 const LOADER = new GLTFLoader();
+const TextureLoader = new THREE.TextureLoader();
 let renderer;
 let camera;
 let controls;
@@ -208,8 +209,12 @@ document
       abajurExt.material = currentMaterialExt;
       return;
     }
-    let newMaterial = new THREE.MeshStandardMaterial({
-      color: parseInt(selectedColor, 16),
-    });
-    abajurExt.material = newMaterial;
+    let texture = TextureLoader.load(
+      `./public/imgs/textures/${selectedColor}.png`,
+      () => {
+        abajurExt.material = new THREE.MeshStandardMaterial({
+          map: texture,
+        });
+      }
+    );
   });
