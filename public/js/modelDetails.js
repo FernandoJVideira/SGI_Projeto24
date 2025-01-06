@@ -84,12 +84,11 @@ export async function setModalDetails(modelID) {
   if (modelID != "cand") {
     document.querySelector('[data-id="colors"]').style.display = "none";
   }
-  // JavaScript
+
   fetch(`json/${modelID}_imgs.json`)
     .then((response) => response.json())
     .then((data) => {
       const images = data.imagePaths;
-      // Create carousel items
       images.forEach((imgPath, i) => {
         createCarouselItems(modelID, imgPath, i);
         createCarouselIndicators(i);
@@ -98,7 +97,6 @@ export async function setModalDetails(modelID) {
 }
 
 function createCarouselIndicators(i) {
-  // append indicator button
   const indicatorBtn = document.createElement("button");
   indicatorBtn.type = "button";
   indicatorBtn.setAttribute("data-bs-target", "#productImageCarousel");
